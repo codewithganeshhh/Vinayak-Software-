@@ -43,7 +43,10 @@ export default function Logo({ onNavigate, light = false }) {
     >
       <LogoMark />
       <span className="logo-text">
-        Vinayak <span className="logo-text-accent">Software</span>
+        <span className="logo-name">
+          Vinayak <span className="logo-text-accent">Software</span>
+        </span>
+        <span className="logo-tagline">Websites &amp; Business Software</span>
       </span>
     </Link>
   );

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CtaBand, Grad, PageHero, SectionHead, TickItem } from '../components/shared.jsx';
 import {
@@ -100,7 +101,7 @@ const services = [
   },
 ];
 
-const engagements = [
+const websitePlans = [
   {
     name: 'Starter Website',
     tagline: 'For a first proper presence online',
@@ -140,6 +141,53 @@ const engagements = [
     ],
     featured: false,
   },
+];
+
+const softwarePlans = [
+  {
+    name: 'Dashboard Build',
+    tagline: 'Your daily numbers, one screen',
+    price: 'Custom quote',
+    note: 'Scoped around the reports you actually check',
+    points: [
+      'Sales, stock, fees or attendance views',
+      'Simple data-entry screens for staff',
+      'Role-based access for your team',
+      'Excel and PDF exports included',
+    ],
+    featured: false,
+  },
+  {
+    name: 'Web App Build',
+    tagline: 'Portals, bookings and workflows',
+    price: 'Custom quote',
+    note: 'Built in rounds, working version each round',
+    points: [
+      'Secure logins for customers or students',
+      'Booking, admission or application flows',
+      'Admin panel your staff can use',
+      'Training walkthrough at launch',
+    ],
+    featured: true,
+  },
+  {
+    name: 'Care & Support',
+    tagline: 'We look after it after launch',
+    price: 'Monthly plan',
+    note: 'Simple monthly arrangement, cancel anytime',
+    points: [
+      'Updates, backups and security checks',
+      'Small changes and improvements',
+      'Quick fixes when something breaks',
+      'Direct support from the builder',
+    ],
+    featured: false,
+  },
+];
+
+const planCategories = [
+  { id: 'websites', label: 'Websites', plans: websitePlans },
+  { id: 'software', label: 'Software & Dashboards', plans: softwarePlans },
 ];
 
 const assurances = [
@@ -185,6 +233,9 @@ function ServiceVisual({ service }) {
 }
 
 export default function Services() {
+  const [category, setCategory] = useState('websites');
+  const engagements =
+    planCategories.find((item) => item.id === category)?.plans ?? websitePlans;
   return (
     <>
       <PageHero
@@ -242,6 +293,19 @@ export default function Services() {
             }
             lead="No invented price tags. Every project is quoted on its actual scope — these are the three shapes most work takes."
           />
+          <div className="plan-toggle" role="group" aria-label="Choose engagement type">
+            {planCategories.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`plan-toggle-btn${category === item.id ? ' is-active' : ''}`}
+                aria-pressed={category === item.id}
+                onClick={() => setCategory(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
           <div className="plan-grid">
             {engagements.map((plan) => (
               <article
@@ -284,6 +348,17 @@ export default function Services() {
                 </article>
               );
             })}
+          </div>
+
+          <div className="quote-strip">
+            <div>
+              <h3>Need something different?</h3>
+              <p>Tell us the problem — we will scope a custom build and quote it in writing.</p>
+            </div>
+            <Link to="/contact" className="btn btn-navy">
+              Ask for a Custom Quote
+              <ArrowRight className="icon icon-sm" />
+            </Link>
           </div>
         </div>
       </section>

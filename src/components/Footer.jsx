@@ -53,6 +53,10 @@ export default function Footer() {
               We design and build websites, web applications and business software for
               companies, institutes and shops — carefully, honestly, and without the fuss.
             </p>
+            <ul className="footer-trust">
+              <li>Fixed-scope quotes, in writing</li>
+              <li>Direct support after launch</li>
+            </ul>
             {socialLinks.length > 0 && (
               <div className="footer-socials">
                 {socialLinks.map(({ label, href, Icon }) => (
@@ -85,9 +89,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          <nav className="footer-col" aria-label="Footer navigation">
+          <div className="footer-col">
             <h3>
               <span className="footer-dot footer-dot-green" aria-hidden="true" />
+              Programs
+            </h3>
+            <ul>
+              <li><Link to="/services">Website Development</Link></li>
+              <li><Link to="/services">Software &amp; Dashboards</Link></li>
+              <li><Link to="/work">Concept Projects</Link></li>
+              <li><Link to="/contact">Get a Free Quote</Link></li>
+            </ul>
+          </div>
+
+          <nav className="footer-col" aria-label="Footer navigation">
+            <h3>
+              <span className="footer-dot footer-dot-blue" aria-hidden="true" />
               Company
             </h3>
             <ul>
@@ -101,7 +118,7 @@ export default function Footer() {
 
           <div className="footer-col">
             <h3>
-              <span className="footer-dot footer-dot-blue" aria-hidden="true" />
+              <span className="footer-dot footer-dot-orange" aria-hidden="true" />
               Get in Touch
             </h3>
             <ul className="footer-contact">

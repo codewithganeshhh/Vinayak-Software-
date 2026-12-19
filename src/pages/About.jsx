@@ -164,6 +164,12 @@ export default function About() {
 
           <CodeEditor />
         </div>
+        <dl className="about-stats">
+          <div><dd>6+</dd><dt>Services under one roof</dt></div>
+          <div><dd>5</dd><dt>Pages in a standard site</dt></div>
+          <div><dd>100%</dd><dt>Mobile responsive builds</dt></div>
+          <div><dd>1-to-1</dd><dt>Direct support, always</dt></div>
+        </dl>
       </section>
 
       <section className="section section-tinted">

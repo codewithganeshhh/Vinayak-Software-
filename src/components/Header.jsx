@@ -5,10 +5,10 @@ import { ArrowRight } from './icons.jsx';
 
 const links = [
   { to: '/', label: 'Home', end: true },
-  { to: '/about', label: 'About' },
+  { to: '/about', label: 'About Us' },
   { to: '/services', label: 'Services' },
   { to: '/work', label: 'Work' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/contact', label: 'Contact Us' },
 ];
 
 export default function Header() {

@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Eyebrow, Grad, SectionHead, TickItem, CtaBand } from '../components/shared.jsx';
+import { Eyebrow, Grad, SectionHead, TickItem } from '../components/shared.jsx';
 import {
   AppIcon,
   ArrowRight,
@@ -18,353 +19,333 @@ import {
   UsersIcon,
 } from '../components/icons.jsx';
 
-/* Honest capability numbers only — things that are true today. */
+/* Honest numbers only — things that are true today. */
 const heroStats = [
-  { value: '4', label: 'Core services' },
-  { value: '5', label: 'Pages in a standard site' },
-  { value: '100%', label: 'Mobile responsive' },
-  { value: '1-to-1', label: 'Direct support' },
+  { value: '4+', label: 'Core Services' },
+  { value: '100%', label: 'Mobile Responsive' },
+  { value: '1-to-1', label: 'Direct Support' },
 ];
 
 const capabilities = [
-  {
-    icon: CodeIcon,
-    tone: 'orange',
-    title: 'Modern React builds',
-    text: 'Fast, clean code with sensible tools — nothing exotic that traps you later.',
-  },
-  {
-    icon: BrowserIcon,
-    tone: 'green',
-    title: 'Mobile-first design',
-    text: 'Designed for the phone in your customer\u2019s hand first, then scaled up.',
-  },
-  {
-    icon: SearchIcon,
-    tone: 'blue',
-    title: 'Search-friendly pages',
-    text: 'Proper headings and structure, so Google can understand what you offer.',
-  },
-  {
-    icon: ShieldIcon,
-    tone: 'green',
-    title: 'Secure by default',
-    text: 'Safe logins, role-based access and backups where your data matters.',
-  },
-  {
-    icon: MessageIcon,
-    tone: 'orange',
-    title: 'Plain-language updates',
-    text: 'You always know what is being built, what it costs and what comes next.',
-  },
-  {
-    icon: CareIcon,
-    tone: 'blue',
-    title: 'Support after launch',
-    text: 'Updates, small changes and someone to call when something breaks.',
-  },
+  { icon: CodeIcon, tone: 'orange', label: 'Modern React Builds' },
+  { icon: BrowserIcon, tone: 'blue', label: 'Mobile-First Design' },
+  { icon: SearchIcon, tone: 'green', label: 'Search-Friendly Pages' },
+  { icon: ShieldIcon, tone: 'green', label: 'Secure by Default' },
+  { icon: MessageIcon, tone: 'orange', label: 'Plain-Language Updates' },
+  { icon: HeartIcon, tone: 'blue', label: 'Support After Launch' },
 ];
 
 const offerings = [
   {
     tone: 'orange',
-    badge: 'For Businesses',
-    title: 'Grow your business online',
-    text: 'A website and tools that bring enquiries in and take manual work off your plate.',
+    chip: 'Most Asked For',
+    place: 'For Businesses & Shops',
+    title: 'Website Development',
+    intro:
+      'A proper website that explains what you do, looks right on every phone, and turns visitors into enquiries.',
     points: [
-      'Business websites that explain you in seconds',
-      'Dashboards for sales, stock and pending payments',
-      'Booking, enquiry and order workflows',
-      'Care plans so nothing quietly breaks',
+      ['5-page standard site', ' — Home, About, Services, Work, Contact'],
+      ['Mobile-first design', ' that loads fast on slow connections'],
+      ['Enquiry forms & WhatsApp links', ' where they actually help'],
+      ['Domain, hosting & launch', ' handled end to end for you'],
     ],
-    chips: ['Websites', 'Dashboards', 'Automation'],
-    button: 'Start a Business Project',
+    tags: ['Business Sites', 'Storefronts', 'Landing Pages', 'Redesigns'],
+    metaLeft: 'Fixed-scope quote',
+    metaRight: 'Launch included',
+    button: 'Start Your Website',
   },
   {
     tone: 'green',
-    badge: 'For Institutes & Shops',
-    title: 'Reach students & customers',
-    text: 'Course pages, catalogues and forms that answer questions before the phone rings.',
+    chip: 'Built Around You',
+    place: 'For Institutes & Teams',
+    title: 'Software & Dashboards',
+    intro:
+      'Logins, bookings, fees, stock or reports — the tool behind the website, shaped around how your team already works.',
     points: [
-      'Course pages with clear fees and timings',
-      'Online catalogues with prices and order forms',
-      'Admission and enquiry forms that stay organised',
-      'Notice boards your staff can update themselves',
+      ['Dashboards & reports', ' for the numbers you check daily'],
+      ['Portals & logins', ' for students, customers or staff'],
+      ['Booking & application flows', ' that replace paper registers'],
+      ['Admin panels', ' your staff can actually use'],
     ],
-    chips: ['Institutes', 'Storefronts', 'Forms'],
-    button: 'Start an Institute / Shop Project',
+    tags: ['Web Apps', 'Dashboards', 'Portals', 'Internal Tools'],
+    metaLeft: 'Built in rounds',
+    metaRight: 'Working version each round',
+    button: 'Discuss Your Software',
   },
+];
+
+const showcase = [
+  {
+    label: 'Concept · Institute Website',
+    title: 'An institute website that answers before the phone rings',
+    text: 'Courses, fees, timings and admission enquiry in one clear place — so parents and students find answers themselves, and your front desk repeats itself less.',
+    chips: ['Concept', 'Admissions', 'Mobile-First'],
+    tone: 'orange',
+    icon: BrowserIcon,
+    panelTitle: 'Institute Website',
+    panelLines: ['Courses & Fees', 'Admission Enquiry', 'Notice Board'],
+  },
+  {
+    label: 'Concept · Business Dashboard',
+    title: 'One screen for sales, stock and pending work',
+    text: 'The numbers you check every morning, on one tidy dashboard — no digging through registers and loose spreadsheets to know how the business is doing.',
+    chips: ['Concept', 'Reports', 'Role Access'],
+    tone: 'green',
+    icon: DashboardIcon,
+    panelTitle: 'Business Dashboard',
+    panelLines: ['Today’s Sales', 'Low Stock Alerts', 'Pending Orders'],
+  },
+  {
+    label: 'Concept · Online Storefront',
+    title: 'A shop catalogue customers can actually order from',
+    text: 'Categories, clear prices and one proper order form — instead of scattered chat messages, missed items and prices asked again and again.',
+    chips: ['Concept', 'Catalogue', 'Order Form'],
+    tone: 'blue',
+    icon: CartIcon,
+    panelTitle: 'Online Storefront',
+    panelLines: ['Product Categories', 'Clear Price List', 'Easy Ordering'],
+  },
+];
+
+const techCards = [
+  'React', 'JavaScript', 'HTML5', 'CSS3', 'Node.js',
+  'MySQL', 'WordPress', 'GitHub', 'Vite', 'REST APIs',
 ];
 
 const services = [
   {
-    icon: BrowserIcon,
-    tone: 'orange',
-    title: 'Business Websites',
-    text: 'Your shopfront on the internet — clear, fast on every phone, and built to turn visitors into enquiries.',
+    icon: BrowserIcon, tone: 'orange', title: 'Business Websites',
+    text: 'Your shopfront on the internet — clear pages that turn visitors into enquiries, on every phone.',
   },
   {
-    icon: AppIcon,
-    tone: 'blue',
-    title: 'Web Applications',
-    text: 'Portals, booking systems and workflows your team or customers log in to every day.',
+    icon: AppIcon, tone: 'blue', title: 'Web Applications',
+    text: 'Logins, bookings and applications — the working software behind your website.',
   },
   {
-    icon: DashboardIcon,
-    tone: 'green',
-    title: 'Dashboards & Tools',
-    text: 'Sales, stock, fees and reports in one screen instead of scattered registers and sheets.',
+    icon: DashboardIcon, tone: 'green', title: 'Dashboards & Tools',
+    text: 'Sales, stock, fees and pending work on one screen your team can read at a glance.',
   },
   {
-    icon: CartIcon,
-    tone: 'orange',
-    title: 'Online Storefronts',
-    text: 'A tidy catalogue with prices and an order form, instead of orders buried in chat threads.',
+    icon: CartIcon, tone: 'orange', title: 'Online Storefronts',
+    text: 'A tidy catalogue with categories, prices and one proper order form for your shop.',
   },
   {
-    icon: GlobeIcon,
-    tone: 'green',
-    title: 'Hosting & Launch',
-    text: 'Domain, hosting and deployment handled end to end, so your site goes live without drama.',
+    icon: GlobeIcon, tone: 'green', title: 'Hosting & Launch',
+    text: 'Domain, hosting and deployment in your name, checked page by page before go-live.',
   },
   {
-    icon: CareIcon,
-    tone: 'blue',
-    title: 'Care & Maintenance',
-    text: 'Updates, backups, content changes and quick fixes — quiet, regular, dependable.',
+    icon: CareIcon, tone: 'blue', title: 'Care & Maintenance',
+    text: 'Updates, backups, small changes and quick fixes — one person who knows your project.',
   },
 ];
 
 const process = [
+  { title: 'Listen First', text: 'We understand your business and the problem before suggesting anything.' },
+  { title: 'Clear Quote', text: 'Scope, timeline and price in writing. No surprises later.' },
+  { title: 'Design & Build', text: 'You see a working version early, not just pictures of one.' },
+  { title: 'Review Together', text: 'We refine pages and flows with your feedback, round by round.' },
+  { title: 'Launch Properly', text: 'Domain, hosting and checks — verified page by page at go-live.' },
+  { title: 'Support After', text: 'Updates and fixes from the same people who built it.' },
+];
+
+const techRows = [
+  ['React', 'JavaScript', 'HTML5', 'CSS3', 'Vite', 'Node.js'],
+  ['MySQL', 'WordPress', 'GitHub', 'REST APIs', 'Responsive Design', 'SEO Basics'],
+];
+
+const statCards = [
+  { pill: 'What We Offer', icon: AppIcon, tone: 'orange', value: '6', suffix: '+', label: 'Services Under One Roof', caption: 'Websites to dashboards, one team.' },
+  { pill: 'Standard Build', icon: BrowserIcon, tone: 'green', value: '5', suffix: '', label: 'Pages in a Standard Site', caption: 'Home to Contact, written with you.' },
+  { pill: 'Every Build', icon: GlobeIcon, tone: 'blue', value: '100', suffix: '%', label: 'Mobile Responsive', caption: 'Checked on real phone sizes.' },
+  { pill: 'After Launch', icon: UsersIcon, tone: 'orange', value: '1', suffix: '-to-1', label: 'Direct Support', caption: 'You speak with the builder.' },
+];
+
+const industries = [
   {
-    step: '01',
-    icon: MessageIcon,
-    title: 'Understand',
-    text: 'A conversation about your business, your customers and what the software must do.',
+    tone: 'orange', icon: BrowserIcon, pill: 'Institutes & Coaching',
+    title: 'Websites that handle admission season',
+    text: 'Courses, fees, results and enquiry forms — clear for parents, easy for your office to update.',
   },
   {
-    step: '02',
-    icon: BrowserIcon,
-    title: 'Design',
-    text: 'Pages and screens sketched first, so you react to something real before code.',
+    tone: 'green', icon: CartIcon, pill: 'Shops & Retail',
+    title: 'Catalogues customers order from',
+    text: 'Price lists and order forms that end the daily “price kya hai?” messages.',
   },
   {
-    step: '03',
-    icon: CodeIcon,
-    title: 'Build',
-    text: 'Development in short rounds, with a working version you can open at every stage.',
+    tone: 'blue', icon: ClockIcon, pill: 'Clinics & Services',
+    title: 'Appointments without phone tag',
+    text: 'Timings, services and booking requests in one place your patients can trust.',
   },
   {
-    step: '04',
-    icon: RocketIcon,
-    title: 'Launch & Care',
-    text: 'We put it live, show you how to use it, and stay around for updates and fixes.',
+    tone: 'green', icon: DashboardIcon, pill: 'Local Companies',
+    title: 'Dashboards owners actually open',
+    text: 'Sales, stock and pending work — the morning numbers, without spreadsheet digging.',
+  },
+  {
+    tone: 'orange', icon: UsersIcon, pill: 'Consultants & Pros',
+    title: 'A presence that builds trust',
+    text: 'Your work, your process and an easy way to reach you — presented properly.',
+  },
+  {
+    tone: 'blue', icon: RocketIcon, pill: 'New Businesses',
+    title: 'Start online, start right',
+    text: 'Domain to launch, one fixed-scope build — no agency maze, no surprise bills.',
   },
 ];
 
-const techRowA = ['React', 'JavaScript', 'HTML5', 'CSS3', 'Node.js', 'Vite', 'REST APIs', 'Git & GitHub'];
-const techRowB = ['MySQL', 'WordPress', 'Responsive Design', 'Forms & Logins', 'Dashboards', 'SEO Basics', 'Hosting & Domains', 'Excel Export'];
-
-const honestStats = [
-  {
-    icon: AppIcon,
-    tone: 'orange',
-    value: '4 core services',
-    text: 'Websites, web apps, dashboards and care — focused, not everything-under-the-sun.',
-  },
-  {
-    icon: BrowserIcon,
-    tone: 'green',
-    value: '5-page standard site',
-    text: 'Home, About, Services, Work and Contact — the pages most businesses actually need.',
-  },
-  {
-    icon: GlobeIcon,
-    tone: 'blue',
-    value: '100% mobile responsive',
-    text: 'Every build is checked on small phones first, because that is where visitors are.',
-  },
-  {
-    icon: UsersIcon,
-    tone: 'orange',
-    value: 'Direct support',
-    text: 'You speak with the people building your project — not a sales team or call centre.',
-  },
+const commitments = [
+  'Scope, timeline and price in writing before work begins. No surprise bills, ever.',
+  'We explain everything in plain language — you will always know what is being built and why.',
+  'Your domain, your content, your code. Nothing is held hostage if you ever move on.',
+  'If a smaller build solves your problem, we will suggest the smaller build.',
+  'Support after launch comes from the same people who built your project.',
+  'We would rather say no honestly than take work we cannot do well.',
 ];
 
-const principles = [
-  {
-    icon: MessageIcon,
-    tone: 'orange',
-    title: 'Plain language',
-    text: 'We explain what we are building and what it costs in words anyone can follow. No jargon for its own sake.',
-  },
-  {
-    icon: ShieldIcon,
-    tone: 'green',
-    title: 'Built to last',
-    text: 'Clean code and sensible tools. Another developer should be able to pick the project up years later.',
-  },
-  {
-    icon: ClockIcon,
-    tone: 'blue',
-    title: 'Honest timelines',
-    text: 'If something will take three weeks, we say three weeks. If we cannot do it well, we say that too.',
-  },
-  {
-    icon: HeartIcon,
-    tone: 'orange',
-    title: 'Respect for your money',
-    text: 'We would rather build a smaller thing well than sell you a bigger thing you do not need.',
-  },
-];
-
-function TechRow({ items, reverse = false }) {
-  const doubled = [...items, ...items];
+function VisualPanel({ tone, icon: Icon, title, lines }) {
   return (
-    <div className="marquee" aria-hidden="true">
-      <div className={`marquee-track${reverse ? ' marquee-track-reverse' : ''}`}>
-        {doubled.map((item, i) => (
-          <span className="tech-chip" key={`${item}-${i}`}>
-            <span className="tech-chip-dot" />
-            {item}
+    <div className={`visual-panel visual-panel-${tone}`} aria-hidden="true">
+      <span className="visual-panel-icon">
+        <Icon className="icon icon-xl" />
+      </span>
+      <span className="visual-panel-card">
+        <strong>{title}</strong>
+        {lines.map((line) => (
+          <span className="visual-panel-line" key={line}>
+            <i />
+            {line}
           </span>
         ))}
-      </div>
+      </span>
     </div>
   );
 }
 
 export default function Home() {
+  const [slide, setSlide] = useState(0);
+  const current = showcase[slide];
+  const move = (dir) =>
+    setSlide((value) => (value + dir + showcase.length) % showcase.length);
+
   return (
     <>
       {/* ---------- Hero ---------- */}
       <section className="hero">
-        <div className="hero-grid-bg" aria-hidden="true" />
-        <div className="hero-glow hero-glow-orange" aria-hidden="true" />
-        <div className="hero-glow hero-glow-green" aria-hidden="true" />
         <div className="container hero-inner">
-          <Eyebrow pill light center>
+          <p className="hero-badge">
+            <span className="hero-badge-dot" aria-hidden="true" />
             Vinayak Software · Jamshedpur, India
-          </Eyebrow>
+          </p>
           <h1 className="hero-title">
-            We Build <Grad>Websites &amp; Software</Grad> That Help Your Business Grow
+            We Build <Grad>Websites &amp; Software</Grad>
+            <br />
+            That Help Your Business <Grad>Grow</Grad>
           </h1>
           <p className="hero-lead">
-            Websites, web applications and internal tools for small companies, institutes
-            and shops — designed carefully, built honestly, and supported after launch.
+            We design and build websites, web applications and internal tools for small
+            companies, institutes and shops — carefully, honestly, and without the fuss.
           </p>
           <div className="hero-actions">
             <Link to="/contact" className="btn btn-primary btn-lg">
               Start Your Project
               <ArrowRight className="icon icon-sm" />
             </Link>
-            <Link to="/services" className="btn btn-outline-light btn-lg">
+            <Link to="/services" className="btn btn-hero-outline btn-lg">
               Explore Services
             </Link>
           </div>
-
           <dl className="hero-stats">
             {heroStats.map((stat) => (
               <div className="hero-stat" key={stat.label}>
-                <dt>{stat.value}</dt>
-                <dd>{stat.label}</dd>
+                <dt>{stat.label}</dt>
+                <dd>{stat.value}</dd>
               </div>
             ))}
           </dl>
-
-          {/* Floating browser motif, pure CSS */}
-          <div className="hero-window" aria-hidden="true">
-            <div className="hero-window-bar">
-              <span className="dot dot-red" />
-              <span className="dot dot-amber" />
-              <span className="dot dot-green" />
-              <span className="hero-window-url">yourbusiness.in</span>
-            </div>
-            <div className="hero-window-body">
-              <span className="hw-kicker" />
-              <span className="hw-headline" />
-              <span className="hw-headline hw-headline-short" />
-              <span className="hw-text" />
-              <span className="hw-button" />
-              <div className="hw-row">
-                <span className="hw-card hw-card-orange" />
-                <span className="hw-card hw-card-green" />
-                <span className="hw-card hw-card-blue" />
-              </div>
-            </div>
-            <div className="hero-window-badge hero-window-badge-left">
-              <ShieldIcon className="icon icon-sm" />
-              Secure &amp; backed up
-            </div>
-            <div className="hero-window-badge hero-window-badge-right">
-              <RocketIcon className="icon icon-sm" />
-              Live &amp; supported
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* ---------- Why choose us ---------- */}
+      {/* ---------- 1. Why choose us ---------- */}
       <section className="section">
         <div className="container">
-          <SectionHead
-            eyebrow="Why Choose Us"
-            title={
-              <>
-                A small studio with <Grad>big standards</Grad>
-              </>
-            }
-            lead="Vinayak Software is deliberately small. You work directly with the people who design and build your project — that keeps decisions quick and the work honest."
-          />
+          <Eyebrow>Why Choose Vinayak Software</Eyebrow>
+          <h2 className="section-title section-title-left">
+            A small studio that builds <Grad>properly</Grad>
+          </h2>
+          <div className="why-copy">
+            <p>
+              Plenty of businesses still run on paper registers, WhatsApp threads and
+              spreadsheets nobody fully trusts — not because better tools do not exist, but
+              because getting them built felt <strong>expensive, confusing, or risky</strong>.
+            </p>
+            <p>
+              We close that gap. We sit with you, understand how your business actually runs,
+              and build exactly the website or tool that fits — then explain it in{' '}
+              <strong>plain language</strong> and stay available after it goes live.
+            </p>
+            <p>
+              Based in <strong>Jamshedpur, Jharkhand</strong>, working with clients wherever
+              they are. Distance is never the hard part; communication is, and we take that
+              seriously.
+            </p>
+          </div>
           <div className="capability-grid">
             {capabilities.map((item) => {
               const Icon = item.icon;
               return (
-                <article className="mini-card" key={item.title}>
+                <Link to="/services" className="capability-card" key={item.label}>
                   <span className={`icon-tile icon-tile-${item.tone}`}>
                     <Icon className="icon icon-md" />
                   </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
+                  <span>{item.label}</span>
+                </Link>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* ---------- Offerings ---------- */}
+      {/* ---------- 2. Two offering cards ---------- */}
       <section className="section section-tinted">
         <div className="container">
           <SectionHead
-            eyebrow="Who We Help"
+            eyebrow="What We Build"
             title={
               <>
-                Built for <Grad>your kind</Grad> of business
+                Two ways we can <Grad>help you grow</Grad>
               </>
             }
-            lead="Two ways most projects start with us. Not sure which fits? Tell us the problem and we will suggest the smallest thing that fixes it."
+            lead="Start with a website, or go straight to the software behind it. Either way, the quote is fixed in writing before we begin."
           />
           <div className="offering-grid">
             {offerings.map((offer) => (
-              <article className={`offering-card offering-card-${offer.tone}`} key={offer.badge}>
-                <span className={`offering-badge offering-badge-${offer.tone}`}>{offer.badge}</span>
+              <article className={`offering-card offering-card-${offer.tone}`} key={offer.title}>
+                <div className="offering-top">
+                  <span className={`offering-badge offering-badge-${offer.tone}`}>
+                    {offer.chip}
+                  </span>
+                  <span className="offering-place">{offer.place}</span>
+                </div>
                 <h3>{offer.title}</h3>
-                <p>{offer.text}</p>
+                <p className="offering-intro">{offer.intro}</p>
                 <ul className="tick-list">
-                  {offer.points.map((point) => (
-                    <TickItem key={point} tone={offer.tone}>
-                      {point}
+                  {offer.points.map(([bold, rest]) => (
+                    <TickItem key={bold} tone={offer.tone}>
+                      <strong>{bold}</strong>
+                      {rest}
                     </TickItem>
                   ))}
                 </ul>
                 <div className="chip-row">
-                  {offer.chips.map((chip) => (
-                    <span className="chip" key={chip}>
-                      {chip}
+                  {offer.tags.map((tag) => (
+                    <span className="chip" key={tag}>
+                      {tag}
                     </span>
                   ))}
+                </div>
+                <div className="offering-meta">
+                  <span>{offer.metaLeft}</span>
+                  <span>{offer.metaRight}</span>
                 </div>
                 <Link
                   to="/contact"
@@ -379,39 +360,124 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Services ---------- */}
+      {/* ---------- 3. Showcase carousel ---------- */}
       <section className="section">
         <div className="container">
-          <SectionHead
-            eyebrow="Our Services"
-            title={
-              <>
-                Everything you need to <Grad>go digital</Grad>
-              </>
-            }
-            lead="Four core services, plus the launch and care around them. Hover or tap a card to see what it covers."
-          />
+          <div className="section-head-row">
+            <div>
+              <Eyebrow pill>Featured Concepts</Eyebrow>
+              <h2 className="section-title section-title-left">
+                See what we can <Grad>build for you</Grad>
+              </h2>
+            </div>
+            <Link to="/work" className="text-link">
+              Explore all work
+              <ArrowRight className="icon icon-sm" />
+            </Link>
+          </div>
+
+          <div className="showcase-panel">
+            <button
+              type="button"
+              className="showcase-arrow showcase-arrow-prev"
+              onClick={() => move(-1)}
+              aria-label="Previous concept"
+            >
+              <ArrowRight className="icon icon-md icon-flip" />
+            </button>
+
+            <div className="showcase-copy" aria-live="polite">
+              <p className="showcase-label">{current.label}</p>
+              <h3>{current.title}</h3>
+              <p className="showcase-text">{current.text}</p>
+              <Link to="/work" className="btn btn-primary">
+                View Concepts
+                <ArrowRight className="icon icon-sm" />
+              </Link>
+              <p className="showcase-note">
+                Honest concept builds — your project could be the first real case study here.
+              </p>
+            </div>
+
+            <div className="showcase-visual">
+              <VisualPanel
+                tone={current.tone}
+                icon={current.icon}
+                title={current.panelTitle}
+                lines={current.panelLines}
+              />
+              <div className="showcase-chips">
+                {current.chips.map((chip) => (
+                  <span key={chip}>{chip}</span>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="showcase-arrow showcase-arrow-next"
+              onClick={() => move(1)}
+              aria-label="Next concept"
+            >
+              <ArrowRight className="icon icon-md" />
+            </button>
+          </div>
+
+          <div className="showcase-dots" role="group" aria-label="Choose concept">
+            {showcase.map((item, i) => (
+              <button
+                key={item.label}
+                type="button"
+                className={`showcase-dot${i === slide ? ' is-active' : ''}`}
+                aria-label={`Show concept ${i + 1}: ${item.panelTitle}`}
+                aria-pressed={i === slide}
+                onClick={() => setSlide(i)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 4. Tech marquee cards ---------- */}
+      <section className="section section-marquee">
+        <div className="container">
+          <h2 className="marquee-heading">
+            Built with tools businesses <Grad>already trust</Grad>
+          </h2>
+        </div>
+        <div className="marquee" aria-label="Technologies we work with">
+          <div className="marquee-track">
+            {[...techCards, ...techCards].map((tech, i) => (
+              <span className="tech-card" key={`${tech}-${i}`} aria-hidden={i >= techCards.length}>
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 5. Services grid ---------- */}
+      <section className="section section-tinted">
+        <div className="container">
+          <Eyebrow>Our Services</Eyebrow>
+          <h2 className="section-title section-title-left section-title-caps">
+            Services that move your <Grad>business forward</Grad>
+          </h2>
           <div className="service-grid">
             {services.map((service) => {
               const Icon = service.icon;
               return (
                 <article className={`service-card service-card-${service.tone}`} key={service.title}>
-                  <div className="service-card-visual" aria-hidden="true">
-                    <span className="service-card-icon">
-                      <Icon className="icon icon-xl" />
-                    </span>
-                    <span className="service-card-lines">
-                      <span />
-                      <span />
-                      <span />
-                    </span>
-                  </div>
-                  <div className="service-card-scrim">
+                  <span className="service-card-icon" aria-hidden="true">
+                    <Icon className="icon icon-xl" />
+                  </span>
+                  <span className="service-card-pattern" aria-hidden="true" />
+                  <div className="service-card-body">
                     <h3>{service.title}</h3>
                     <div className="service-card-reveal">
                       <p>{service.text}</p>
-                      <Link to="/services" className="btn btn-light btn-sm">
-                        Learn More
+                      <Link to="/services" className="btn btn-blue btn-sm">
+                        Read More
                         <ArrowRight className="icon icon-xs" />
                       </Link>
                     </div>
@@ -420,86 +486,100 @@ export default function Home() {
               );
             })}
           </div>
+          <div className="center-row">
+            <Link to="/services" className="btn btn-primary btn-lg">
+              View More Services
+              <ArrowRight className="icon icon-sm" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* ---------- Process ---------- */}
+      {/* ---------- 6. Process timeline ---------- */}
       <section className="section section-navy">
-        <div className="hero-glow hero-glow-orange" aria-hidden="true" />
-        <div className="hero-glow hero-glow-green" aria-hidden="true" />
         <div className="container">
           <SectionHead
             light
             eyebrow="How We Work"
             title={
               <>
-                From first call to <Grad>launch</Grad>
+                A simple process, <Grad>no surprises</Grad>
               </>
             }
-            lead="A clear, four-step process. You always know what stage your project is at and what happens next."
+            lead="Six clear steps from first conversation to launch — and support that continues after it."
           />
-          <ol className="process-track">
-            {process.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li className="process-card" key={item.step}>
-                  <span className="process-node">
-                    <Icon className="icon icon-md" />
-                  </span>
-                  <span className="process-step-label">Step {item.step}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </li>
-              );
-            })}
+          <ol className="process-timeline">
+            {process.map((step, i) => (
+              <li className={`process-step${i % 2 === 1 ? ' process-step-down' : ''}`} key={step.title}>
+                <span className="process-node" aria-hidden="true" />
+                <article className="process-card">
+                  <p className="process-number">Step {i + 1}</p>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </article>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
 
-      {/* ---------- Tech stack ---------- */}
-      <section className="section section-tech">
+      {/* ---------- 7. Tech stack marquee ---------- */}
+      <section className="section section-marquee">
         <div className="container">
           <SectionHead
-            eyebrow="Our Toolkit"
+            eyebrow="Our Tech Stack"
             title={
               <>
-                Tools we <Grad>build with</Grad>
+                Modern tools, <Grad>maintainable code</Grad>
               </>
             }
-            lead="Modern, proven technology — chosen because it is fast and maintainable, not because it is fashionable."
           />
         </div>
-        <div className="marquee-wrap">
-          <TechRow items={techRowA} />
-          <TechRow items={techRowB} reverse />
-          <p className="sr-only">
-            Technologies: {[...techRowA, ...techRowB].join(', ')}.
-          </p>
-        </div>
+        {techRows.map((row, rowIndex) => (
+          <div
+            className={`marquee marquee-labels${rowIndex === 1 ? ' marquee-reverse' : ''}`}
+            key={row.join('-')}
+            aria-label={`Technologies row ${rowIndex + 1}`}
+          >
+            <div className="marquee-track">
+              {[...row, ...row, ...row].map((tech, i) => (
+                <span className="tech-label" key={`${tech}-${i}`} aria-hidden={i >= row.length}>
+                  <strong>{tech}</strong>
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
-      {/* ---------- Honest numbers ---------- */}
+      {/* ---------- 8. Stat cards ---------- */}
       <section className="section section-tinted">
         <div className="container">
           <SectionHead
-            eyebrow="No Fake Numbers"
+            eyebrow="Why It Works"
             title={
               <>
-                What you can <Grad>count on</Grad>
+                Small studio, <Grad>serious standards</Grad>
               </>
             }
-            lead="We are a young studio, so we will not invent client counts or ratings. Here is what is actually true about working with us."
           />
           <div className="stat-grid">
-            {honestStats.map((stat) => {
+            {statCards.map((stat) => {
               const Icon = stat.icon;
               return (
-                <article className="stat-card" key={stat.value}>
-                  <span className={`icon-tile icon-tile-${stat.tone}`}>
-                    <Icon className="icon icon-md" />
-                  </span>
-                  <h3>{stat.value}</h3>
-                  <p>{stat.text}</p>
+                <article className="stat-card" key={stat.label}>
+                  <div className="stat-card-top">
+                    <span className={`stat-pill stat-pill-${stat.tone}`}>{stat.pill}</span>
+                    <span className={`icon-tile icon-tile-${stat.tone}`}>
+                      <Icon className="icon icon-md" />
+                    </span>
+                  </div>
+                  <p className="stat-value">
+                    {stat.value}
+                    <span>{stat.suffix}</span>
+                  </p>
+                  <h3>{stat.label}</h3>
+                  <p className="stat-caption">{stat.caption}</p>
                 </article>
               );
             })}
@@ -507,28 +587,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Principles ---------- */}
+      {/* ---------- 9. Industries cards ---------- */}
       <section className="section">
         <div className="container">
           <SectionHead
-            eyebrow="Our Principles"
+            eyebrow="Who We Build For"
             title={
               <>
-                How we <Grad>work with you</Grad>
+                Made for businesses <Grad>like yours</Grad>
               </>
             }
-            lead="No borrowed testimonials — just the rules we hold ourselves to on every project, big or small."
+            lead="Institutes, shops, clinics and local companies — the same careful build, shaped around your daily work."
           />
-          <div className="principle-grid">
-            {principles.map((item) => {
+          <div className="industry-grid">
+            {industries.map((item) => {
               const Icon = item.icon;
               return (
-                <article className="principle-card" key={item.title}>
-                  <span className={`icon-tile icon-tile-${item.tone}`}>
-                    <Icon className="icon icon-md" />
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
+                <article className="industry-card" key={item.title}>
+                  <div className={`industry-visual industry-visual-${item.tone}`} aria-hidden="true">
+                    <Icon className="icon icon-xl" />
+                    <span className="industry-pill">{item.pill}</span>
+                  </div>
+                  <div className="industry-body">
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                    <Link to="/services" className="text-link">
+                      Read details
+                      <ArrowRight className="icon icon-sm" />
+                    </Link>
+                  </div>
                 </article>
               );
             })}
@@ -536,7 +623,38 @@ export default function Home() {
         </div>
       </section>
 
-      <CtaBand />
+      {/* ---------- 10. Commitments marquee ---------- */}
+      <section className="section section-commitments">
+        <div className="container">
+          <Eyebrow>Our Commitments</Eyebrow>
+          <h2 className="section-title section-title-left">
+            Promises we <Grad>build by</Grad>
+          </h2>
+        </div>
+        <div className="marquee marquee-cards" aria-label="Our commitments">
+          <div className="marquee-track">
+            {[...commitments, ...commitments].map((text, i) => (
+              <figure
+                className="commitment-card"
+                key={`${text}-${i}`}
+                aria-hidden={i >= commitments.length}
+              >
+                <span className="commitment-quote" aria-hidden="true">
+                  &ldquo;
+                </span>
+                <blockquote>{text}</blockquote>
+                <figcaption>
+                  <span className="commitment-avatar" aria-hidden="true">V</span>
+                  <span>
+                    <strong>Vinayak Software</strong>
+                    <small>Our Commitment</small>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

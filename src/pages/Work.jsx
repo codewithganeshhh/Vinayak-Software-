@@ -126,10 +126,12 @@ function BrowserCard({ concept }) {
 
 export default function Work() {
   const [activeFilter, setActiveFilter] = useState('All');
-  const visible =
-    activeFilter === 'All'
-      ? concepts
-      : concepts.filter((concept) => concept.category === activeFilter);
+  const [query, setQuery] = useState('');
+  const visible = concepts.filter((concept) => {
+    const matchesFilter = activeFilter === 'All' || concept.category === activeFilter;
+    const haystack = `${concept.title} ${concept.category} ${concept.features.join(' ')}`.toLowerCase();
+    return matchesFilter && haystack.includes(query.trim().toLowerCase());
+  });
 
   return (
     <>
@@ -145,6 +147,16 @@ export default function Work() {
 
       <section className="section">
         <div className="container">
+          <div className="filter-bar">
+            <label className="filter-search">
+              <span className="sr-only">Search concept projects</span>
+              <input
+                type="search"
+                placeholder="Search concepts…"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </label>
           <div className="filter-row" role="group" aria-label="Filter concept projects by type">
             {filters.map((filter) => (
               <button
@@ -158,17 +170,25 @@ export default function Work() {
               </button>
             ))}
           </div>
+          </div>
 
           <p className="filter-count" role="status">
             Showing {visible.length} of {concepts.length} concept projects
             {activeFilter !== 'All' ? ` in ${activeFilter}` : ''}.
           </p>
 
-          <div className="work-grid">
-            {visible.map((concept) => (
-              <BrowserCard concept={concept} key={concept.title} />
-            ))}
-          </div>
+          {visible.length > 0 ? (
+            <div className="work-grid">
+              {visible.map((concept) => (
+                <BrowserCard concept={concept} key={concept.title} />
+              ))}
+            </div>
+          ) : (
+            <p className="work-empty">
+              No concept matches that search yet — try a different word, or ask us about
+              building it.
+            </p>
+          )}
         </div>
       </section>
 
