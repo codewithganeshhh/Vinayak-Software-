@@ -168,6 +168,10 @@ img, svg { max-width: 100%; }
 }
 .logo { display: inline-flex; align-items: center; gap: 11px; flex: none; }
 .logo-mark { display: block; border-radius: 11px; object-fit: cover; flex: none; }
+.logo-lockup { display: block; height: 48px; width: auto; }
+@media (max-width: 640px) {
+  .logo-lockup { height: 42px; }
+}
 .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
 .logo-name {
   font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 20px; color: var(--heading);
