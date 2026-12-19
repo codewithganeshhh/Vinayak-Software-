@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eyebrow, Grad, SectionHead, TickItem } from '../components/shared.jsx';
+import { heroPoster } from '../heroPoster.js';
 import {
   AppIcon,
   ArrowRight,
@@ -230,7 +231,27 @@ export default function Home() {
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="hero">
+      <section
+        className="hero"
+        style={{
+          backgroundImage: `url(${heroPoster})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <video
+          className="hero-video"
+          src={`${import.meta.env.BASE_URL}hero-coding.mp4`}
+          poster={heroPoster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+        <div className="hero-overlay" aria-hidden="true" />
         <div className="container hero-inner">
           <p className="hero-badge">
             <span className="hero-badge-dot" aria-hidden="true" />
