@@ -19,6 +19,7 @@ const services = [
     icon: BrowserIcon,
     tone: 'orange',
     title: 'Business Websites',
+    image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?q=80&w=1100&auto=format&fit=crop',
     summary:
       'Your shopfront on the internet. We design websites that explain what you do in seconds, look right on every phone, and turn visitors into enquiries.',
     includes: [
@@ -33,6 +34,7 @@ const services = [
     icon: AppIcon,
     tone: 'blue',
     title: 'Web Applications',
+    image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=1100&auto=format&fit=crop',
     summary:
       'When a website is not enough — when people need to log in, book, apply or track something — we build the application behind it.',
     includes: [
@@ -47,6 +49,7 @@ const services = [
     icon: DashboardIcon,
     tone: 'green',
     title: 'Dashboards & Internal Tools',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1100&auto=format&fit=crop',
     summary:
       'One screen that answers “how is the business doing?” — sales, stock, fees, attendance or pending work, without digging through files.',
     includes: [
@@ -61,6 +64,7 @@ const services = [
     icon: CartIcon,
     tone: 'orange',
     title: 'Online Storefronts',
+    image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1100&auto=format&fit=crop',
     summary:
       'A tidy catalogue for your shop, with categories, prices and an order form that sends a complete order — not scattered chat messages.',
     includes: [
@@ -75,6 +79,7 @@ const services = [
     icon: GlobeIcon,
     tone: 'green',
     title: 'Hosting & Launch',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1100&auto=format&fit=crop',
     summary:
       'The unglamorous part, handled properly: domain, hosting, deployment and the checks that make a launch boring in the best way.',
     includes: [
@@ -89,6 +94,7 @@ const services = [
     icon: CareIcon,
     tone: 'blue',
     title: 'Care & Maintenance',
+    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1100&auto=format&fit=crop',
     summary:
       'Software needs looking after. We keep your site updated, backed up and working — and make the small changes you keep meaning to ask for.',
     includes: [
@@ -214,19 +220,10 @@ const assurances = [
 function ServiceVisual({ service }) {
   const Icon = service.icon;
   return (
-    <div className={`zigzag-visual zigzag-visual-${service.tone}`} aria-hidden="true">
+    <div className="zigzag-visual" aria-hidden="true">
+      <img className="zigzag-visual-img" src={service.image} alt="" loading="lazy" />
       <span className="zigzag-visual-icon">
-        <Icon className="icon icon-xl" />
-      </span>
-      <span className="zigzag-lines">
-        <span />
-        <span />
-        <span />
-      </span>
-      <span className="zigzag-chip-row">
-        <span />
-        <span />
-        <span />
+        <Icon className="icon icon-lg" />
       </span>
     </div>
   );

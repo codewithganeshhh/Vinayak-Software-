@@ -116,26 +116,32 @@ const techCards = [
 const services = [
   {
     icon: BrowserIcon, tone: 'orange', title: 'Business Websites',
+    image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?q=80&w=900&auto=format&fit=crop',
     text: 'Your shopfront on the internet — clear pages that turn visitors into enquiries, on every phone.',
   },
   {
     icon: AppIcon, tone: 'blue', title: 'Web Applications',
+    image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=900&auto=format&fit=crop',
     text: 'Logins, bookings and applications — the working software behind your website.',
   },
   {
     icon: DashboardIcon, tone: 'green', title: 'Dashboards & Tools',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=900&auto=format&fit=crop',
     text: 'Sales, stock, fees and pending work on one screen your team can read at a glance.',
   },
   {
     icon: CartIcon, tone: 'orange', title: 'Online Storefronts',
+    image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=900&auto=format&fit=crop',
     text: 'A tidy catalogue with categories, prices and one proper order form for your shop.',
   },
   {
     icon: GlobeIcon, tone: 'green', title: 'Hosting & Launch',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=900&auto=format&fit=crop',
     text: 'Domain, hosting and deployment in your name, checked page by page before go-live.',
   },
   {
     icon: CareIcon, tone: 'blue', title: 'Care & Maintenance',
+    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=900&auto=format&fit=crop',
     text: 'Updates, backups, small changes and quick fixes — one person who knows your project.',
   },
 ];
@@ -569,7 +575,7 @@ export default function Home() {
                   <span className="service-card-icon" aria-hidden="true">
                     <Icon className="icon icon-xl" />
                   </span>
-                  <span className="service-card-pattern" aria-hidden="true" />
+                  <img className="service-card-img" src={service.image} alt="" loading="lazy" />
                   <div className="service-card-body">
                     <h3>{service.title}</h3>
                     <div className="service-card-reveal">
