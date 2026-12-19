@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import siteConfig from '../siteConfig.js';
-import { Eyebrow, PageHero } from '../components/shared.jsx';
+import { Eyebrow, Grad, PageHero, SectionHead } from '../components/shared.jsx';
 import {
   ArrowRight,
   ArrowUpRight,
   CheckIcon,
+  ChevronDown,
+  ClockIcon,
   MailIcon,
+  MessageIcon,
   PhoneIcon,
   PinIcon,
 } from '../components/icons.jsx';
@@ -14,6 +17,7 @@ const projectTypes = [
   'Business website',
   'Web application',
   'Dashboard / internal tool',
+  'Online storefront',
   'Care & maintenance',
   'Something else',
 ];
@@ -25,6 +29,34 @@ const initialForm = {
   projectType: projectTypes[0],
   message: '',
 };
+
+const faqs = [
+  {
+    question: 'How much does a website cost?',
+    answer:
+      'It depends on scope — pages, features and content. A standard five-page business website is a fixed-scope quote agreed in writing before we start, so there are no surprises later. Tell us what you need and we will give you a straight number.',
+  },
+  {
+    question: 'How long will my project take?',
+    answer:
+      'A standard website usually takes a few weeks once content is ready. Web applications and dashboards are built in rounds, with a working version you can try at each stage. We give you a timeline with the quote — and we tell you early if it ever slips.',
+  },
+  {
+    question: 'I do not know whether I need a website or an app. Can you help?',
+    answer:
+      'Yes — start with the problem, not the product. Tell us what is slow, manual or confusing in your business today, and we will suggest the smallest thing that fixes it, even if that is “you do not need software for this yet.”',
+  },
+  {
+    question: 'Will I be able to update the site myself?',
+    answer:
+      'For things like notices, prices and photos, we build simple ways for your staff to update content — or our care plan can handle changes for you. Either way, you are never locked out of your own website.',
+  },
+  {
+    question: 'What happens after the website goes live?',
+    answer:
+      'We show you how everything works, hand over your domain and accounts, and stay available for updates and fixes through a simple monthly care plan. You speak directly with the people who built it.',
+  },
+];
 
 function validate(form) {
   const errors = {};
@@ -42,6 +74,7 @@ export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
 
   const { email, phone, whatsapp } = siteConfig;
   const hasDirectContact = Boolean(email || phone || whatsapp);
@@ -83,78 +116,95 @@ export default function Contact() {
       )}`
     : null;
 
+  const infoCards = [
+    {
+      icon: PinIcon,
+      tone: 'orange',
+      title: 'Our Location',
+      lines: [siteConfig.base, 'Working with clients anywhere in India and beyond.'],
+    },
+    email && {
+      icon: MailIcon,
+      tone: 'green',
+      title: 'Email Us',
+      lines: [
+        <a key="email" href={`mailto:${email}`}>
+          {email}
+        </a>,
+      ],
+    },
+    phone && {
+      icon: PhoneIcon,
+      tone: 'blue',
+      title: 'Call Us',
+      lines: [
+        <a key="phone" href={`tel:${phone.replace(/[\s()-]/g, '')}`}>
+          {phone}
+        </a>,
+      ],
+    },
+    whatsapp && {
+      icon: MessageIcon,
+      tone: 'green',
+      title: 'WhatsApp',
+      lines: [
+        <a key="wa" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
+          Message on WhatsApp <ArrowUpRight className="icon icon-xs" />
+        </a>,
+      ],
+    },
+    {
+      icon: ClockIcon,
+      tone: 'blue',
+      title: 'What Happens Next',
+      lines: [
+        'We read your message properly, reply with questions, then send a clear quote.',
+      ],
+    },
+  ].filter(Boolean);
+
   return (
     <>
       <PageHero
-        index="01"
-        eyebrow="Contact"
-        title="Tell us what you are building."
+        eyebrow="Contact Us"
+        title={
+          <>
+            Tell us what you are <Grad>building</Grad>
+          </>
+        }
         lead="A few honest lines beat a long brief. Tell us about your business and what you need — we will reply with next steps and a straight answer on cost and time."
       />
 
-      <section className="section section-flush-top">
+      <section className="section">
         <div className="container contact-grid">
           <div className="contact-side">
-            <Eyebrow index="02">Before you write</Eyebrow>
-            <h2 className="section-title">What happens next</h2>
-            <ol className="contact-steps">
-              <li>
-                <span>1</span>
-                <p>
-                  <strong>We read it properly.</strong> Not an auto-reply — a person goes
-                  through what you sent.
-                </p>
-              </li>
-              <li>
-                <span>2</span>
-                <p>
-                  <strong>We reply with questions.</strong> Usually a short call to understand
-                  the business behind the request.
-                </p>
-              </li>
-              <li>
-                <span>3</span>
-                <p>
-                  <strong>You get a clear quote.</strong> Scope, timeline and price in writing,
-                  before any work begins.
-                </p>
-              </li>
-            </ol>
+            <Eyebrow pill>Get in Touch</Eyebrow>
+            <h2 className="section-title section-title-left">
+              Let&apos;s talk about your <Grad>project</Grad>
+            </h2>
+            <p className="contact-intro">
+              {hasDirectContact
+                ? 'Use whichever way is easiest — or send the form and we will come back to you.'
+                : 'The form is the quickest way to reach us right now. A person reads every message — no auto-replies.'}
+            </p>
 
-            <div className="contact-details">
-              <p className="contact-detail">
-                <PinIcon className="icon icon-md" />
-                <span>
-                  Based in {siteConfig.base}
-                  <small>Working with clients anywhere in India and beyond.</small>
-                </span>
-              </p>
-              {email && (
-                <p className="contact-detail">
-                  <MailIcon className="icon icon-md" />
-                  <a href={`mailto:${email}`}>{email}</a>
-                </p>
-              )}
-              {phone && (
-                <p className="contact-detail">
-                  <PhoneIcon className="icon icon-md" />
-                  <a href={`tel:${phone.replace(/[\s()-]/g, '')}`}>{phone}</a>
-                </p>
-              )}
-              {whatsapp && (
-                <p className="contact-detail">
-                  <PhoneIcon className="icon icon-md" />
-                  <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
-                    Message on WhatsApp
-                    <ArrowUpRight className="icon icon-xs" />
-                  </a>
-                </p>
-              )}
-              {!hasDirectContact && (
-                <p className="contact-detail-note">
-                  The form is the quickest way to reach us right now.
-                </p>
-              )}
+            <div className="info-card-list">
+              {infoCards.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <article className="info-card" key={card.title}>
+                    <span className={`icon-tile icon-tile-${card.tone}`}>
+                      <Icon className="icon icon-md" />
+                    </span>
+                    <div>
+                      <h3>{card.title}</h3>
+                      {card.lines.map((line, i) => (
+                        <p key={i}>{line}</p>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
 
@@ -166,9 +216,9 @@ export default function Contact() {
                 </span>
                 <h2>Thank you, {form.name.trim().split(' ')[0]}.</h2>
                 <p>
-                  Your message about your <strong>{form.projectType.toLowerCase()}</strong> has
-                  been noted. We will get back to you at <strong>{form.email}</strong> with
-                  honest next steps.
+                  Your message about your <strong>{form.projectType.toLowerCase()}</strong>{' '}
+                  has been noted. We will get back to you at <strong>{form.email}</strong>{' '}
+                  with honest next steps.
                 </p>
                 <div className="form-success-actions">
                   {mailtoHref && (
@@ -177,13 +227,21 @@ export default function Contact() {
                       <ArrowRight className="icon icon-sm" />
                     </a>
                   )}
-                  <button type="button" className="btn btn-ghost" onClick={resetForm}>
+                  <button type="button" className="btn btn-navy" onClick={resetForm}>
                     Write another message
                   </button>
                 </div>
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit} noValidate>
+                <h2 className="form-title">
+                  Request a <Grad>free quote</Grad>
+                </h2>
+                <p className="form-subtitle">
+                  Fill this in and we will reply with next steps, a rough timeline and a
+                  clear quote.
+                </p>
+
                 <div className="form-row">
                   <div className="form-field">
                     <label htmlFor="field-name">Your name *</label>
@@ -282,14 +340,59 @@ export default function Contact() {
                 </div>
 
                 <button type="submit" className="btn btn-primary btn-submit">
-                  Send message
+                  Send Message
                   <ArrowRight className="icon icon-sm" />
                 </button>
                 <p className="form-note">
-                  No spam, no obligation. Your details are used only to reply to this enquiry.
+                  No spam, no obligation. Your details are used only to reply to this
+                  enquiry.
                 </p>
               </form>
             )}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tinted">
+        <div className="container narrow">
+          <SectionHead
+            eyebrow="FAQs"
+            title={
+              <>
+                Questions people <Grad>ask us</Grad>
+              </>
+            }
+          />
+          <div className="faq-list">
+            {faqs.map((faq, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <div className={`faq-item${isOpen ? ' is-open' : ''}`} key={faq.question}>
+                  <h3>
+                    <button
+                      type="button"
+                      className="faq-button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${i}`}
+                      id={`faq-button-${i}`}
+                      onClick={() => setOpenFaq(isOpen ? -1 : i)}
+                    >
+                      <span>{faq.question}</span>
+                      <ChevronDown className="icon icon-sm faq-chevron" />
+                    </button>
+                  </h3>
+                  <div
+                    className="faq-panel"
+                    id={`faq-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`faq-button-${i}`}
+                    hidden={!isOpen}
+                  >
+                    <p>{faq.answer}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

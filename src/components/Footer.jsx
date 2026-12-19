@@ -1,59 +1,81 @@
 import { Link } from 'react-router-dom';
 import siteConfig from '../siteConfig.js';
 import { LogoMark } from './Logo.jsx';
-import { ArrowUpRight } from './icons.jsx';
+import {
+  ArrowUpRight,
+  GithubIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  MailIcon,
+  PhoneIcon,
+  PinIcon,
+} from './icons.jsx';
 
-const pages = [
+const company = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
+  { to: '/about', label: 'About Us' },
   { to: '/services', label: 'Services' },
-  { to: '/work', label: 'Work' },
+  { to: '/work', label: 'Our Work' },
   { to: '/contact', label: 'Contact' },
 ];
 
 const services = [
-  'Business websites',
-  'Web applications',
-  'Dashboards & internal tools',
-  'Care & maintenance',
+  'Business Websites',
+  'Web Applications',
+  'Dashboards & Internal Tools',
+  'Online Storefronts',
+  'Care & Maintenance',
 ];
 
 export default function Footer() {
   const { email, phone, whatsapp, social } = siteConfig;
   const socialLinks = [
-    { label: 'GitHub', href: social.github },
-    { label: 'LinkedIn', href: social.linkedin },
-    { label: 'Instagram', href: social.instagram },
+    { label: 'GitHub', href: social.github, Icon: GithubIcon },
+    { label: 'LinkedIn', href: social.linkedin, Icon: LinkedinIcon },
+    { label: 'Instagram', href: social.instagram, Icon: InstagramIcon },
   ].filter((item) => item.href);
+  const hasDirectContact = Boolean(email || phone || whatsapp);
 
   return (
     <footer className="site-footer">
+      <div className="footer-glow footer-glow-orange" aria-hidden="true" />
+      <div className="footer-glow footer-glow-green" aria-hidden="true" />
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
             <div className="footer-logo">
-              <LogoMark size={40} />
+              <LogoMark size={42} />
               <span>
-                Vinayak <span className="logo-text-light">Software</span>
+                Vinayak <span className="grad-text">Software</span>
               </span>
             </div>
-            <p>{siteConfig.tagline}</p>
-            <p className="footer-base">Based in {siteConfig.base}. Working with clients anywhere.</p>
+            <p>
+              We design and build websites, web applications and business software for
+              companies, institutes and shops — carefully, honestly, and without the fuss.
+            </p>
+            {socialLinks.length > 0 && (
+              <div className="footer-socials">
+                {socialLinks.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="social-circle"
+                    aria-label={`Vinayak Software on ${label}`}
+                  >
+                    <Icon className="icon icon-md" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
-          <nav className="footer-col" aria-label="Footer navigation">
-            <h3>Pages</h3>
-            <ul>
-              {pages.map((page) => (
-                <li key={page.to}>
-                  <Link to={page.to}>{page.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
           <div className="footer-col">
-            <h3>Services</h3>
+            <h3>
+              <span className="footer-dot footer-dot-orange" aria-hidden="true" />
+              Services
+            </h3>
             <ul>
               {services.map((service) => (
                 <li key={service}>
@@ -63,47 +85,64 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="footer-col">
-            <h3>Get in touch</h3>
+          <nav className="footer-col" aria-label="Footer navigation">
+            <h3>
+              <span className="footer-dot footer-dot-green" aria-hidden="true" />
+              Company
+            </h3>
             <ul>
+              {company.map((page) => (
+                <li key={page.to}>
+                  <Link to={page.to}>{page.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="footer-col">
+            <h3>
+              <span className="footer-dot footer-dot-blue" aria-hidden="true" />
+              Get in Touch
+            </h3>
+            <ul className="footer-contact">
+              <li>
+                <PinIcon className="icon icon-sm" />
+                <span>{siteConfig.base}</span>
+              </li>
               {email && (
                 <li>
+                  <MailIcon className="icon icon-sm" />
                   <a href={`mailto:${email}`}>{email}</a>
                 </li>
               )}
               {phone && (
                 <li>
+                  <PhoneIcon className="icon icon-sm" />
                   <a href={`tel:${phone.replace(/[\s()-]/g, '')}`}>{phone}</a>
                 </li>
               )}
               {whatsapp && (
                 <li>
+                  <PhoneIcon className="icon icon-sm" />
                   <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
                     WhatsApp
                     <ArrowUpRight className="icon icon-xs" />
                   </a>
                 </li>
               )}
-              {!email && !phone && !whatsapp && (
+              {!hasDirectContact && (
                 <li>
+                  <MailIcon className="icon icon-sm" />
                   <Link to="/contact">Send us a message</Link>
                 </li>
               )}
-              {socialLinks.map((item) => (
-                <li key={item.label}>
-                  <a href={item.href} target="_blank" rel="noreferrer">
-                    {item.label}
-                    <ArrowUpRight className="icon icon-xs" />
-                  </a>
-                </li>
-              ))}
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Vinayak Software. All rights reserved.</p>
-          <p className="footer-bottom-note">Designed and built in-house, in Jamshedpur.</p>
+          <p className="footer-bottom-note">Designed &amp; built in-house, in Jamshedpur.</p>
         </div>
       </div>
     </footer>
