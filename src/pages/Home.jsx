@@ -572,9 +572,6 @@ export default function Home() {
               const Icon = service.icon;
               return (
                 <article className={`service-card service-card-${service.tone}`} key={service.title}>
-                  <span className="service-card-icon" aria-hidden="true">
-                    <Icon className="icon icon-xl" />
-                  </span>
                   <img className="service-card-img" src={service.image} alt="" loading="lazy" />
                   <div className="service-card-body">
                     <h3>{service.title}</h3>

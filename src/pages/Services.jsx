@@ -222,9 +222,6 @@ function ServiceVisual({ service }) {
   return (
     <div className="zigzag-visual" aria-hidden="true">
       <img className="zigzag-visual-img" src={service.image} alt="" loading="lazy" />
-      <span className="zigzag-visual-icon">
-        <Icon className="icon icon-lg" />
-      </span>
     </div>
   );
 }

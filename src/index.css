@@ -1145,3 +1145,36 @@ main { padding-top: 76px; }
   .btn:hover, .capability-card:hover, .stat-card:hover,
   .industry-card:hover, .work-card:hover { transform: none; }
 }
+
+/* ---------- Strict mobile type scale (professional pass) ----------
+   One scale for every page: H1 28 / H2 24 / H3 18 / body 15.
+   Nothing on mobile may exceed these sizes. */
+@media (max-width: 640px) {
+  body { font-size: 15px; line-height: 1.6; }
+  .container { padding-inline: 20px; }
+  .section { padding: 56px 0; }
+  .section-title { font-size: 24px; line-height: 1.25; }
+  .section-lead { font-size: 15px; margin-top: 12px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.14em; }
+  .page-title { font-size: 28px; line-height: 1.22; }
+  .page-lead { font-size: 15px; }
+  .hero-title { font-size: 27px; }
+  .marquee-heading { font-size: 21px; margin-bottom: 28px; }
+  .showcase-copy h3 { font-size: 21px; }
+  .zigzag-copy h2 { font-size: 22px; }
+  .cta-copy h2 { font-size: 23px; }
+  .stat-value { font-size: 34px; }
+  .stat-value span { font-size: 22px; }
+  .service-card { min-height: 300px; border-radius: 20px; }
+  .service-card-body { padding: 22px; }
+  .service-card-body h3 { font-size: 19px; }
+  .service-card-body p { font-size: 14.5px; line-height: 1.55; }
+  .zigzag-visual { min-height: 220px; border-radius: 20px; }
+  .btn { padding: 12px 22px; font-size: 14.5px; }
+  .btn-sm { padding: 9px 17px; font-size: 13.5px; }
+  .icon-tile { width: 42px; height: 42px; border-radius: 12px; }
+  .icon-tile-lg { width: 48px; height: 48px; border-radius: 14px; }
+  .mobile-link { font-size: 16px; padding: 14px 4px; }
+  .menu-button { width: 42px; height: 42px; }
+  .logo-lockup { height: 38px; }
+}
