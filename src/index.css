@@ -451,17 +451,24 @@ img, svg { max-width: 100%; }
   to { transform: translateX(-33.333%); }
 }
 .tech-card {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 168px; padding: 22px 28px; background: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-width: 168px; padding: 20px 26px; background: #fff;
   border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-sm);
-  font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: var(--heading);
+  font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; color: var(--heading);
   white-space: nowrap;
 }
-.tech-label {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
-  min-width: 150px; padding: 10px 18px; white-space: nowrap;
+.tech-icon { width: 26px; height: 26px; flex: none; object-fit: contain; }
+.tech-icon-fallback {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--orange-dark, #ea580c);
 }
-.tech-label strong { font-family: 'Poppins', sans-serif; font-size: 19px; color: var(--heading); }
+.tech-icon-fallback svg { width: 100%; height: 100%; }
+.tech-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 20px; white-space: nowrap; background: #fff;
+  border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow-sm);
+}
+.tech-label strong { font-family: 'Poppins', sans-serif; font-size: 16px; color: var(--heading); }
 
 /* ---------- Services grid (tall reveal cards) ---------- */
 .service-grid {
@@ -1096,7 +1103,11 @@ img, svg { max-width: 100%; }
   .footer-bottom { justify-content: center; text-align: center; }
   .commitment-card { width: 320px; }
   .commitment-card blockquote { min-height: 0; }
-  .tech-card { min-width: 140px; padding: 18px 22px; font-size: 16px; }
+  .marquee-track { gap: 12px; }
+  .tech-card { min-width: 0; padding: 11px 14px; font-size: 13px; gap: 8px; border-radius: 14px; }
+  .tech-icon { width: 19px; height: 19px; }
+  .tech-label { padding: 8px 12px; gap: 7px; }
+  .tech-label strong { font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

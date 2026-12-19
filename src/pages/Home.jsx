@@ -154,6 +154,46 @@ const techRows = [
   ['MySQL', 'WordPress', 'GitHub', 'REST APIs', 'Responsive Design', 'SEO Basics'],
 ];
 
+/* Brand icons from Simple Icons CDN; generic glyphs for concepts. */
+const TECH_ICON_SLUGS = {
+  React: 'react',
+  JavaScript: 'javascript',
+  HTML5: 'html5',
+  CSS3: 'css',
+  'Node.js': 'nodedotjs',
+  MySQL: 'mysql',
+  WordPress: 'wordpress',
+  GitHub: 'github',
+  Vite: 'vite',
+};
+const TECH_FALLBACK_ICONS = {
+  'REST APIs': CodeIcon,
+  'Responsive Design': GlobeIcon,
+  'SEO Basics': SearchIcon,
+};
+
+function TechIcon({ name }) {
+  const slug = TECH_ICON_SLUGS[name];
+  if (slug) {
+    return (
+      <img
+        className="tech-icon"
+        src={`https://cdn.simpleicons.org/${slug}`}
+        alt=""
+        width="26"
+        height="26"
+        loading="lazy"
+      />
+    );
+  }
+  const Fallback = TECH_FALLBACK_ICONS[name] || CodeIcon;
+  return (
+    <span className="tech-icon tech-icon-fallback" aria-hidden="true">
+      <Fallback />
+    </span>
+  );
+}
+
 const statCards = [
   { pill: 'What We Offer', icon: AppIcon, tone: 'orange', value: '6', suffix: '+', label: 'Services Under One Roof', caption: 'Websites to dashboards, one team.' },
   { pill: 'Standard Build', icon: BrowserIcon, tone: 'green', value: '5', suffix: '', label: 'Pages in a Standard Site', caption: 'Home to Contact, written with you.' },
@@ -470,6 +510,7 @@ export default function Home() {
           <div className="marquee-track">
             {[...techCards, ...techCards].map((tech, i) => (
               <span className="tech-card" key={`${tech}-${i}`} aria-hidden={i >= techCards.length}>
+                <TechIcon name={tech} />
                 {tech}
               </span>
             ))}
@@ -565,6 +606,7 @@ export default function Home() {
             <div className="marquee-track">
               {[...row, ...row, ...row].map((tech, i) => (
                 <span className="tech-label" key={`${tech}-${i}`} aria-hidden={i >= row.length}>
+                  <TechIcon name={tech} />
                   <strong>{tech}</strong>
                 </span>
               ))}
