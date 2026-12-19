@@ -20,7 +20,7 @@ export default function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -34,10 +34,14 @@ export default function Header() {
     };
   }, [open]);
 
+  const transparent = pathname === '/' && !scrolled && !open;
+
   return (
-    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+    <header
+      className={`site-header${scrolled ? ' is-scrolled' : ''}${transparent ? ' is-transparent' : ''}`}
+    >
       <div className="container header-inner">
-        <Logo onNavigate={() => setOpen(false)} />
+        <Logo onNavigate={() => setOpen(false)} light={transparent} />
 
         <nav className="main-nav" aria-label="Main navigation">
           {links.map((link) => (

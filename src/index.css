@@ -158,11 +158,24 @@ img, svg { max-width: 100%; }
 
 /* ---------- Header ---------- */
 .site-header {
-  position: sticky; top: 0; z-index: 100; background: #fff;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: #fff;
   box-shadow: 0 1px 0 var(--border);
-  transition: box-shadow 0.2s ease;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
 }
-.site-header.is-scrolled { box-shadow: 0 8px 28px rgba(15, 28, 51, 0.1); }
+main { padding-top: 76px; }
+.site-header.is-scrolled { box-shadow: 0 8px 28px rgba(15, 28, 51, 0.12); }
+.site-header.is-transparent {
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.45), rgba(2, 6, 23, 0));
+  box-shadow: none;
+}
+.site-header.is-transparent .nav-link { color: #fff; }
+.site-header.is-transparent .nav-link.is-active {
+  color: #fdba74; background: rgba(255, 255, 255, 0.12); border-color: rgba(253, 186, 116, 0.6);
+}
+.site-header.is-transparent .menu-button {
+  background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.35);
+}
+.site-header.is-transparent .menu-bar { background: #fff; }
 .header-inner {
   display: flex; align-items: center; gap: 28px; min-height: 76px;
 }
@@ -218,8 +231,9 @@ img, svg { max-width: 100%; }
   position: relative; overflow: hidden; color: #e2e8f0; text-align: center;
   display: flex; align-items: center;
   /* Fill the first screen: 100vh minus the sticky header (76px). */
-  min-height: calc(100vh - 76px);
-  min-height: calc(100svh - 76px);
+  margin-top: -76px;
+  min-height: 100vh;
+  min-height: 100svh;
   background:
     radial-gradient(720px 420px at 12% 8%, rgba(249, 115, 22, 0.32), transparent 62%),
     radial-gradient(760px 460px at 88% 90%, rgba(5, 150, 105, 0.3), transparent 62%),
@@ -1050,16 +1064,19 @@ img, svg { max-width: 100%; }
   .logo-name { font-size: 18px; }
   .logo-tagline { font-size: 9.5px; }
   .hero {
-    min-height: calc(100vh - 68px);
-    min-height: calc(100svh - 68px);
+    margin-top: -68px;
+    min-height: 100vh;
+    min-height: 100svh;
   }
+  main { padding-top: 68px; }
   .hero-video { object-position: 68% center; }
   .hero { background-position: 68% center !important; }
-  .hero-inner { padding: 40px 0 36px; }
-  .hero-title { font-size: 31px; line-height: 1.18; margin-top: 18px; }
-  .hero-lead { font-size: 15px; margin-top: 14px; }
-  .hero-actions { flex-direction: row; align-items: center; margin-top: 22px; gap: 10px; }
-  .hero-actions .btn { width: auto; padding: 11px 18px; font-size: 14px; }
+  .hero-inner { padding: 96px 0 40px; }
+  .hero-badge { font-size: 10.5px; padding: 6px 14px; letter-spacing: 0.14em; }
+  .hero-title { font-size: 26px; line-height: 1.22; margin-top: 16px; }
+  .hero-lead { font-size: 14px; margin-top: 12px; }
+  .hero-actions { flex-direction: row; align-items: center; margin-top: 20px; gap: 9px; }
+  .hero-actions .btn { width: auto; padding: 10px 16px; font-size: 13.5px; }
   .hero-stats { margin-top: 30px; }
   .hero-stat { padding: 2px 8px; }
   .hero-stat dd { font-size: 23px; }
