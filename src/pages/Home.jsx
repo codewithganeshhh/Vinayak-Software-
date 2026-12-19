@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eyebrow, Grad, SectionHead, TickItem } from '../components/shared.jsx';
 import { heroPoster } from '../heroPoster.js';
@@ -287,6 +287,18 @@ function VisualPanel({ tone, icon: Icon, title, lines }) {
 
 export default function Home() {
   const [slide, setSlide] = useState(0);
+  const [heroVideoSrc, setHeroVideoSrc] = useState(null);
+
+  /* Load the hero coding video lazily so first paint stays fast. */
+  useEffect(() => {
+    let alive = true;
+    import('../heroVideo.js').then((mod) => {
+      if (alive) setHeroVideoSrc(mod.heroVideo);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const current = showcase[slide];
   const move = (dir) =>
     setSlide((value) => (value + dir + showcase.length) % showcase.length);
@@ -304,7 +316,7 @@ export default function Home() {
       >
         <video
           className="hero-video"
-          src={`${import.meta.env.BASE_URL}hero-coding.mp4`}
+          src={heroVideoSrc || undefined}
           poster={heroPoster}
           autoPlay
           muted
