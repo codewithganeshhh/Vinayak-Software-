@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eyebrow, Grad, SectionHead, TickItem } from '../components/shared.jsx';
 import { heroPoster } from '../heroPoster.js';
@@ -288,6 +288,7 @@ function VisualPanel({ tone, icon: Icon, title, lines }) {
 export default function Home() {
   const [slide, setSlide] = useState(0);
   const [heroVideoSrc, setHeroVideoSrc] = useState(null);
+  const heroVideoRef = useRef(null);
 
   /* Load the hero coding video lazily so first paint stays fast. */
   useEffect(() => {
@@ -299,6 +300,14 @@ export default function Home() {
       alive = false;
     };
   }, []);
+
+  /* iOS needs an explicit play() when the source arrives after mount. */
+  useEffect(() => {
+    if (heroVideoSrc && heroVideoRef.current) {
+      heroVideoRef.current.muted = true;
+      heroVideoRef.current.play().catch(() => {});
+    }
+  }, [heroVideoSrc]);
   const current = showcase[slide];
   const move = (dir) =>
     setSlide((value) => (value + dir + showcase.length) % showcase.length);
@@ -315,6 +324,7 @@ export default function Home() {
         }}
       >
         <video
+          ref={heroVideoRef}
           className="hero-video"
           src={heroVideoSrc || undefined}
           poster={heroPoster}
@@ -330,34 +340,25 @@ export default function Home() {
         <div className="container hero-inner">
           <p className="hero-badge">
             <span className="hero-badge-dot" aria-hidden="true" />
-            Vinayak Software · Jamshedpur, India
+            Jamshedpur, India
           </p>
           <h1 className="hero-title">
-            We Build <Grad>Websites &amp; Software</Grad>
+            <Grad>Websites &amp; Software</Grad>
             <br />
-            That Help Your Business <Grad>Grow</Grad>
+            for Growing Businesses
           </h1>
           <p className="hero-lead">
-            We design and build websites, web applications and internal tools for small
-            companies, institutes and shops — carefully, honestly, and without the fuss.
+            Premium websites and business software, built honestly.
           </p>
           <div className="hero-actions">
-            <Link to="/contact" className="btn btn-primary btn-lg">
+            <Link to="/contact" className="btn btn-primary">
               Start Your Project
               <ArrowRight className="icon icon-sm" />
             </Link>
-            <Link to="/services" className="btn btn-hero-outline btn-lg">
+            <Link to="/services" className="btn btn-hero-outline">
               Explore Services
             </Link>
           </div>
-          <dl className="hero-stats">
-            {heroStats.map((stat) => (
-              <div className="hero-stat" key={stat.label}>
-                <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
@@ -584,7 +585,7 @@ export default function Home() {
             })}
           </div>
           <div className="center-row">
-            <Link to="/services" className="btn btn-primary btn-lg">
+            <Link to="/services" className="btn btn-primary">
               View More Services
               <ArrowRight className="icon icon-sm" />
             </Link>
