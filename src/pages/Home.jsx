@@ -140,13 +140,36 @@ const services = [
   },
 ];
 
+/* Proper SDLC — Software Development Life Cycle, phase by phase. */
 const process = [
-  { title: 'Listen First', text: 'We understand your business and the problem before suggesting anything.' },
-  { title: 'Clear Quote', text: 'Scope, timeline and price in writing. No surprises later.' },
-  { title: 'Design & Build', text: 'You see a working version early, not just pictures of one.' },
-  { title: 'Review Together', text: 'We refine pages and flows with your feedback, round by round.' },
-  { title: 'Launch Properly', text: 'Domain, hosting and checks — verified page by page at go-live.' },
-  { title: 'Support After', text: 'Updates and fixes from the same people who built it.' },
+  {
+    title: 'Requirement Analysis',
+    text: 'We gather and document exactly what your software must do — features, users and business goals — before anything is built.',
+  },
+  {
+    title: 'Planning',
+    text: 'Scope, timeline, technology and cost are fixed in writing, with risks identified early. No surprises later.',
+  },
+  {
+    title: 'Design',
+    text: 'System architecture, database structure and screen designs are prepared and approved by you before coding starts.',
+  },
+  {
+    title: 'Development',
+    text: 'Our developers write clean, modular code phase by phase, with working versions shared for your review.',
+  },
+  {
+    title: 'Testing',
+    text: 'Every feature is tested for bugs, speed, security and mobile behaviour, and defects are fixed before release.',
+  },
+  {
+    title: 'Deployment',
+    text: 'The tested software is launched on your domain and hosting, verified page by page at go-live.',
+  },
+  {
+    title: 'Maintenance',
+    text: 'After launch we monitor, update and improve the software, with support from the same people who built it.',
+  },
 ];
 
 const techRows = [
@@ -562,20 +585,20 @@ export default function Home() {
         <div className="container">
           <SectionHead
             light
-            eyebrow="How We Work"
+            eyebrow="How We Work · SDLC"
             title={
               <>
-                A simple process, <Grad>no surprises</Grad>
+                A proper SDLC process, <Grad>no surprises</Grad>
               </>
             }
-            lead="Six clear steps from first conversation to launch — and support that continues after it."
+            lead="Every project follows the Software Development Life Cycle — seven clear phases from requirement analysis to maintenance."
           />
           <ol className="process-timeline">
             {process.map((step, i) => (
               <li className={`process-step${i % 2 === 1 ? ' process-step-down' : ''}`} key={step.title}>
                 <span className="process-node" aria-hidden="true" />
                 <article className="process-card">
-                  <p className="process-number">Step {i + 1}</p>
+                  <p className="process-number">Phase {i + 1}</p>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
                 </article>
